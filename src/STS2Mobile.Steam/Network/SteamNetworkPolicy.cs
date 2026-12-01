@@ -24,7 +24,7 @@ public static class SteamNetworkPolicy
     // signed address for each file, choosing the provider per file. Examples:
     // steamcloud-us-west3.s3.dualstack.us-west-2.amazonaws.com, steamcloud-tokyo / -us-west1 / -hk
     // .storage.googleapis.com, steamcloudquincy / steamcloudlrstyo.blob.core.windows.net,
-    // and steamcloud-sgp.oss-accelerate.aliyuncs.com.
+    // and steamcloud-sgp / -hkg.oss-accelerate.aliyuncs.com.
     // This exception permits moving the signed-in player's own cloud saves only. It is not part of
     // IsAllowed: only two clients accept it (see CloudStorageAccess). The one made by
     // SteamHttpClient.CreateForCloudDownloads may GET from these hosts; the one made by
@@ -39,8 +39,8 @@ public static class SteamNetworkPolicy
         new(@"^steamcloud-[a-z0-9]+(?:-[a-z0-9]+)*\.storage\.googleapis\.com\z", RegexOptions.CultureInvariant),
         // Microsoft Azure Blob Storage (account names are at most 24 lowercase letters and digits)
         new(@"^steamcloud[a-z0-9]{1,14}\.blob\.core\.windows\.net\z", RegexOptions.CultureInvariant),
-        // Alibaba Cloud OSS (Steam Cloud's Singapore bucket)
-        new(@"^steamcloud-sgp\.oss-accelerate\.aliyuncs\.com\z", RegexOptions.CultureInvariant)
+        // Alibaba Cloud OSS (Steam Cloud's confirmed Singapore and Hong Kong buckets)
+        new(@"^steamcloud-(?:sgp|hkg)\.oss-accelerate\.aliyuncs\.com\z", RegexOptions.CultureInvariant)
     ];
 
     public static bool IsAllowedHost(string? host)
