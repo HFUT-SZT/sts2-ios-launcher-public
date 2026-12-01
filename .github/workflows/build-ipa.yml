@@ -30,7 +30,7 @@ jobs:
       # Match the upstream v1.4.0 release so LiveContainer can update the existing app.
       BUNDLE_ID: io.github.mikemikerson.sts2mobile
       STS2_APP_VERSION: '1.4.0'
-      STS2_APP_BUILD: '8'
+      STS2_APP_BUILD: '9'
     defaults:
       run:
         # With an explicit shell, a failure on the left of a pipe fails the step.
